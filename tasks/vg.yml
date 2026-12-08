@@ -14,6 +14,7 @@
     __lvm_lv_size: "{{ __lvm_vg_volume.size }}"
     __lvm_lv_mount_point: "{{ __lvm_vg_volume.mount_point | default('') }}"
     __lvm_lv_fs_type: "{{ __lvm_vg_volume.fs_type }}"
+    __lvm_lv_fs_opts: "{{ __lvm_vg_volume.fs_opts | default(omit) }}"
     __lvm_lv_fs_label: "{{ __lvm_vg_volume.fs_label | default('') }}"
     __lvm_lv_owner: "{{ __lvm_vg_volume.owner | default(omit) }}"
     __lvm_lv_group: "{{ __lvm_vg_volume.group | default(omit) }}"
