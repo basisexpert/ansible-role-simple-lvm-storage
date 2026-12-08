@@ -59,6 +59,7 @@
         path: "{{ __lvm_lv_mount_point }}"
         src: "/dev/{{ __lvm_vg_name }}/{{ __lvm_lv_name }}"
         fstype: "{{ __lvm_lv_fs_type }}"
+        opts: "{{ __lvm_lv_fs_opts }}"
         state: mounted
       when: __lvm_lv_fs_label is not defined or __lvm_lv_fs_label|length == 0
 
@@ -67,6 +68,7 @@
         path: "{{ __lvm_lv_mount_point }}"
         src: "LABEL={{ __lvm_lv_fs_label }}"
         fstype: "{{ __lvm_lv_fs_type }}"
+        opts: "{{ __lvm_lv_fs_opts }}"
         state: mounted
       when:
         - __lvm_lv_fs_label is defined
